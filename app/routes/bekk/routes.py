@@ -110,7 +110,7 @@ def main() -> typing.RouteReturn:
 
     return flask.render_template(
         "bekk/main.html",
-        title=_("Page du Bekk ESPCI"),
+        title=_("Le Bekk"),
         bekks=bekks,
         view_promo=promo,
         promos=promos,

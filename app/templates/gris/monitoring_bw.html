@@ -2,9 +2,9 @@
 
 {% block app_content %}
 
+{{ macros.page_header(title, _("Pour analyser le trafic réseau de la rez")) }}
 <div class="row mb-3">
     <div class="col">
-        <h1>{{ title }}</h1>
         <p>{{ _("Les statistiques ci-dessous sont protégées par "
                 "l'authentification BASIC suivante :") }}</p>
         <ul>

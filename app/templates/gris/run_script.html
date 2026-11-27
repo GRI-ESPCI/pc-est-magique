@@ -3,17 +3,13 @@
 
 {% block app_content %}
 
-<div class="row mb-3">
-    <div class="col">
-        <h1>{{ title }}</h1>
-    </div>
-</div>
+{{ macros.page_header(title, _("Exécution des scripts d'administration")) }}
 <div class="row">
     <div class="col">
         <p>
             {{ _("Choisir un script à exécuter :") }}
         </p>
-        <p class="bg-warning rounded-pill px-3 py-2">
+        <p class="bg-warning text-dark fw-medium rounded-pill px-3 py-2">
             {{ _("Attention : exécuter un script peut avoir des effets de "
                  "bord.") }}
         </p>

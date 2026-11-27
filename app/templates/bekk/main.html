@@ -27,51 +27,40 @@ super() }}
 
 {% endblock %} {% block app_content %}
 
-<div class="container mb-3">
-  <div class="btn-toolbar justify-content-between">
-    <h4>{{title}}</h4>
-    {% if can_edit %}
-    <div>
-      <button
-        type="button"
-        class="btn btn-success d-flex align-items-center gap-2 fw-bold shadow-sm px-4 py-2"
-        data-bs-target="#mo-bekk-add"
-        data-bs-toggle="modal"
-      >
-        <svg class="bi flex-shrink-0" width="18" height="18" role="img">
-          {{ macros.bootstrap_icon("plus-lg") }}
-        </svg>
-        <span>{{ _("Ajouter") }}</span>
-      </button>
-    </div>
-    {% endif %}
-  </div>
-</div>
+{% call macros.page_header(title, _("Retrouvez ici les nouveaux numéros du Bekk et les archives des années passées !")) %}
+{% if can_edit %}
+<button
+  type="button"
+  class="btn btn-success d-flex align-items-center justify-content-center gap-2 fw-bold shadow-sm px-4 py-2"
+  data-bs-target="#mo-bekk-add"
+  data-bs-toggle="modal"
+>
+  <svg class="bi flex-shrink-0" width="18" height="18" role="img">
+    {{ macros.bootstrap_icon("plus-lg") }}
+  </svg>
+  <span>{{ _("Ajouter") }}</span>
+</button>
+{% endif %}
+{% endcall %}
 
 {% include 'wysiwyg.html' %}
 
 <!-- Bekk navbar -->
-<div class="container mb-3">
-  <div class="btn-toolbar justify-content-between" role="toolbar">
-    <div class="d-flex align-items-center">
-      <div class="d-flex flex-wrap gap-2" role="group" name="saison_navbar">
-        <a
-          role="button"
-          href="{{ url_for('bekk.main', promo=0)}}"
-          class="btn {{ 'btn-primary' if view_promo == 0 else 'btn-outline-primary' }}"
-          >{{_("Tous")}}</a
-        >
-        {% for promo in promos %}
-        <a
-          role="button"
-          href="{{ url_for('bekk.main', promo=promo)}}"
-          class="btn {{ 'btn-primary' if view_promo == promo else 'btn-outline-primary' }}"
-          >{{promo}}</a
-        >
-        {% endfor %}
-      </div>
-    </div>
-  </div>
+<div class="d-flex flex-wrap gap-2 mb-4" role="group" name="saison_navbar">
+  <a
+    role="button"
+    href="{{ url_for('bekk.main', promo=0) }}"
+    class="btn btn-sm rounded-pill px-3 {{ 'btn-primary fw-semibold shadow-sm' if view_promo == 0 else 'btn-outline-secondary' }}"
+    >{{ _("Tous") }}</a
+  >
+  {% for promo in promos %}
+  <a
+    role="button"
+    href="{{ url_for('bekk.main', promo=promo) }}"
+    class="btn btn-sm rounded-pill px-3 {{ 'btn-primary fw-semibold shadow-sm' if view_promo == promo else 'btn-outline-secondary' }}"
+    >{{ promo }}</a
+  >
+  {% endfor %}
 </div>
 <div class="row">
   {% for bekk in bekks %}

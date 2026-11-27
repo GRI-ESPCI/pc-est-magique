@@ -2,16 +2,8 @@
 
 {% block app_content %}
 
-<div class="row mb-3">
-    <div class="col">
-        <h1>{{ _("Photos") }}</h1>
-    </div>
-</div>
-<div class="row">
-    <div class="col"><p>
-        {{ macros.s(len(collections), _("collection")) }}, {{ len(collections) }} {% if len(collections) > 1 %}{{ _("visibles") }}{% else %}{{ _("visible") }}{% endif %}
-    </p></div>
-</div>
+{% set photos_subtitle = macros.s(len(collections), _("collection")) ~ " · " ~ len(collections) ~ " " ~ (_("visibles") if len(collections) > 1 else _("visible")) %}
+{{ macros.page_header(_("Photos"), photos_subtitle) }}
 <div class="row row-cols g-2">
     {% for collection in collections %}
     {% with url = url_for("photos.collection",

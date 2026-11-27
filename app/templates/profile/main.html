@@ -2,11 +2,7 @@
 
 {% block app_content %}
 
-<div class="row mb-3">
-    <div class="col">
-        <h1>{{ title }}</h1>
-    </div>
-</div>
+{{ macros.page_header(title,_("Informations personnelles et préférences")) }}
 <div class="row row-cols row-cols-xl-3 gy-4 gx-1">
     {% with pceen = g.pceen, doas = None %}
     <div class="col">{% include "cards/account.html" %}</div>

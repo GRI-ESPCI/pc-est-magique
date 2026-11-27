@@ -202,3 +202,24 @@
 })();
 </script>
 {% endmacro %}
+
+
+<!-- Page header macro -->
+{% macro page_header(title, subtitle=None) %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h1 class="fw-bold mb-1">{{ title }}</h1>
+    {% if subtitle %}
+    <p class="text-body-secondary mb-0">{{ subtitle }}</p>
+    {% endif %}
+  </div>
+  {% if caller is defined %}
+  {% set actions = caller() %}
+  {% if actions | trim %}
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    {{ actions }}
+  </div>
+  {% endif %}
+  {% endif %}
+</div>
+{% endmacro %}

@@ -33,7 +33,7 @@
                         <h3 class="mb-0 fw-bold">{{ nb_daily_clients }} / {{ nb_daily_clients_alcohol }}</h3>
                     </div>
                 </div>
-                <p class="text-muted small mb-0">{{ macros.s(nb_daily_clients, "Client", False) }} / {{ macros.s(nb_daily_clients_alcohol, "Client", False) }} {{ date_descr }}</p>
+                <p class="text-muted small mb-0 text-wrap">{{ macros.s(nb_daily_clients, "Client", False) }} / {{ macros.s(nb_daily_clients_alcohol, "Client", False) }} {{ macros.s(nb_daily_clients_alcohol, "alcoolisé", False) }} {{ date_descr }}</p>
             </div>
         </div>
     </div>

@@ -2,47 +2,45 @@
 
 {% block app_content %}
 
-<div class="btn-toolbar justify-content-between mb-3">
-  <div class="d-flex flex-wrap gap-2" role="group">
-    {% for s in saisons %}
-      {% if loop.index == 6 %}{% break %}{% endif %}
-      {% if s.id == current_saison.id %}
-      <a href="{{ url_for('theatre.main', saison_id=s.id)}}" class="btn btn-danger" role="button">{{s.name}}</a>
-      {% else %}
-      <a href="{{ url_for('theatre.main', saison_id=s.id)}}" class="btn btn-outline-danger" role="button">{{s.name}}</a>
-      {% endif %}
-    {% endfor %}
-    {% if saisons|length >= 6 %}
-      <button class="btn btn-danger dropdown-toggle" type="button" id="oldSeasonsBtn" data-bs-toggle="dropdown" aria-expanded="false">
-        {{ _("Anciennes saisons") }}
-      </button>
-      <ul class="dropdown-menu" aria-labelledby="oldSeasonsBtn">
-    {% endif %}
-    {% for s in saisons %}
-      {% if loop.index >= 6 %}
-        <li><a href="{{ url_for('theatre.main', saison_id=s.id)}}" class="dropdown-item">{{s.name}}</a></li>
-      {% endif %}
-    {% endfor%}
-    {% if saisons|length >= 6 %}
-      </ul>
-    {% endif %}
-  </div>
+{% call macros.page_header(_("Théâtre"), current_saison.name) %}
   {% if can_edit %}
-  <div>
-    <a href="{{ url_for('theatre.admin') }}" class="btn btn-danger d-flex align-items-center gap-2 fw-bold shadow-sm px-4 py-2" role="button">
-      <svg class="bi flex-shrink-0" width="18" height="18" role="img">
-        {{ macros.bootstrap_icon("gear-fill") }}
-      </svg>
-      <span>{{ _("Administration") }}</span>
-    </a>
+  <a href="{{ url_for('theatre.admin') }}" class="btn btn-danger d-flex align-items-center justify-content-center gap-2 fw-bold shadow-sm px-4 py-2" role="button">
+    <svg class="bi flex-shrink-0" width="18" height="18" role="img">
+      {{ macros.bootstrap_icon("gear-fill") }}
+    </svg>
+    <span>{{ _("Administration") }}</span>
+  </a>
+  {% endif %}
+{% endcall %}
+
+<div class="d-flex flex-wrap gap-2 mb-4" role="group">
+  {% for s in saisons %}
+    {% if loop.index == 6 %}{% break %}{% endif %}
+    <a href="{{ url_for('theatre.main', saison_id=s.id) }}"
+       class="btn btn-sm rounded-pill px-3 {{ 'btn-primary fw-semibold shadow-sm' if s.id == current_saison.id else 'btn-outline-secondary' }}"
+       role="button">{{ s.name }}</a>
+  {% endfor %}
+  {% if saisons|length >= 6 %}
+  <div class="dropdown">
+    <button class="btn btn-sm rounded-pill px-3 btn-outline-secondary dropdown-toggle" type="button" id="oldSeasonsBtn" data-bs-toggle="dropdown" aria-expanded="false">
+      {{ _("Anciennes saisons") }}
+    </button>
+    <ul class="dropdown-menu" aria-labelledby="oldSeasonsBtn">
+      {% for s in saisons %}
+        {% if loop.index >= 6 %}
+          <li><a href="{{ url_for('theatre.main', saison_id=s.id) }}" class="dropdown-item {{ 'active' if s.id == current_saison.id }}">{{ s.name }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
   </div>
   {% endif %}
 </div>
 
-<div class="row mb-3">
-  <h1>{{ current_saison.name }}</h1>
-  <p>{{ current_saison.description|markdown }}</p>
+{% if current_saison.description %}
+<div class="mb-3">
+  {{ current_saison.description|markdown }}
 </div>
+{% endif %}
 
 <div class="row mb-3">
   <p class="text-center">

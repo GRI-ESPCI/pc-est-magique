@@ -229,34 +229,24 @@
 {% endblock %}
 
 {% block app_content %}
-<div class="row mb-4 align-items-center gy-3">
-    <div class="col d-flex align-items-center">
-        <svg class="bi flex-shrink-0 me-3 text-primary" width="32" height="32">
-            {{ macros.bootstrap_icon("calendar-event") }}
-        </svg>
-        <h1 class="fw-bold mb-0 fs-2">{{ _("Calendrier PCéen") }}</h1>
-    </div>
+{% call macros.page_header(_("Calendrier PCéen"), _("Évènements des clubs et associations de l'école")) %}
     {% if calendar_token %}
-    <div class="col-12 col-md-auto">
-        <button type="button" class="btn btn-outline-primary d-flex align-items-center justify-content-center gap-2 fw-bold shadow-sm px-4 py-2 w-100" data-bs-toggle="modal" data-bs-target="#exportModal">
-            <svg class="bi flex-shrink-0" width="18" height="18" role="img">
-                {{ macros.bootstrap_icon("box-arrow-up-right") }}
-            </svg>
-            <span>{{ _("S'abonner") }}</span>
-        </button>
-    </div>
+    <button type="button" class="btn btn-outline-primary d-flex align-items-center justify-content-center gap-2 fw-bold shadow-sm px-4 py-2" data-bs-toggle="modal" data-bs-target="#exportModal">
+        <svg class="bi flex-shrink-0" width="18" height="18" role="img">
+            {{ macros.bootstrap_icon("box-arrow-up-right") }}
+        </svg>
+        <span>{{ _("S'abonner") }}</span>
+    </button>
     {% endif %}
     {% if can_admin %}
-    <div class="col-12 col-md-auto">
-        <a href="{{ url_for('calendar.admin') }}" class="btn btn-danger d-flex align-items-center justify-content-center gap-2 fw-bold shadow-sm px-4 py-2 w-100">
-            <svg class="bi flex-shrink-0" width="18" height="18" role="img">
-                {{ macros.bootstrap_icon("gear-fill") }}
-            </svg>
-            <span>{{ _("Administration") }}</span>
-        </a>
-    </div>
+    <a href="{{ url_for('calendar.admin') }}" class="btn btn-danger d-flex align-items-center justify-content-center gap-2 fw-bold shadow-sm px-4 py-2">
+        <svg class="bi flex-shrink-0" width="18" height="18" role="img">
+            {{ macros.bootstrap_icon("gear-fill") }}
+        </svg>
+        <span>{{ _("Administration") }}</span>
+    </a>
     {% endif %}
-</div>
+{% endcall %}
 
 <div id="calendar-container" class="shadow-sm mb-5">
     <div id="calendar"></div>

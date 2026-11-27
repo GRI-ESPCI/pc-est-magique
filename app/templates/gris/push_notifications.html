@@ -2,7 +2,7 @@
 {% import "_form.html" as f %}
 
 {% block app_content %}
-<div class="container my-4">
+{{ macros.page_header(_("Notifications Push"), _("Pour embêter beaucoup de gens d'un coup")) }}
     <div class="row">
         <div class="col-md-8 mx-auto">
             <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
@@ -218,7 +218,6 @@
             </div>
         </div>
     </div>
-</div>
 
 <script src="{{ url_for('static', filename='js/gris-push-notifications.js') }}" defer></script>
 

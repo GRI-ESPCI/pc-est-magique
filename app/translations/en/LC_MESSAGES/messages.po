@@ -599,8 +599,8 @@ msgid "Bekk édité."
 msgstr "Edited Bekk."
 
 #: app/routes/bekk/routes.py:106
-msgid "Page du Bekk ESPCI"
-msgstr "ESPCI Bekk newspaper"
+msgid "Le Bekk"
+msgstr "Bekk newspaper"
 
 #: app/routes/bekk/routes.py:158 app/routes/club_q/routes.py:1302
 #: app/routes/panier_bio/routes.py:484 app/routes/theatre/routes.py:74
