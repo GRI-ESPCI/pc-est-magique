@@ -43,6 +43,7 @@
                         <span class="fw-semibold">{{ res.start_date.strftime('%d/%m/%Y') }}</span>
                         <span class="text-body-secondary">{{ _("au") }}</span>
                         <span class="fw-semibold">{{ res.end_date.strftime('%d/%m/%Y') }}</span>
+                        <span class="text-body-secondary">{{ _("à 8h30") }}</span>
                     </p>
                     <span class="badge rounded-pill text-bg-warning fw-semibold" style="color: #000 !important;">
                         {{ _("Jusqu'au %(date)s", date=res.end_date.strftime('%d/%m')) }}

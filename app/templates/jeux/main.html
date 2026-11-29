@@ -213,7 +213,7 @@
                 <div>
                   <svg class="bi me-1 text-warning" width="16" height="16"><use href="{{ url_for('static', filename='svg/bootstrap-icons.svg') }}#calendar-check"/></svg>
                   {{ _("Réservé par") }} <strong id="modalReservedPceen"></strong>
-                  {{ _("jusqu'au") }} <strong id="modalReservedEnd"></strong>
+                  {{ _("jusqu'au") }} <strong id="modalReservedEnd"></strong> {{ _("à 8h30") }}
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
                   {% if can_admin %}
@@ -248,7 +248,7 @@
                     <svg class="bi text-primary flex-shrink-0" width="18" height="18"><use href="{{ url_for('static', filename='svg/bootstrap-icons.svg') }}#calendar-event"/></svg>
                     <span class="small">
                       {{ _("Réserver jusqu'au") }}
-                      <strong class="text-body">{{ next_return_date.strftime('%d/%m/%Y') }}</strong>
+                      <strong class="text-body">{{ next_return_date.strftime('%d/%m/%Y') }}</strong> {{ _("à 8h30") }}
                     </span>
                   </div>
                   <div class="d-flex align-items-center gap-2">

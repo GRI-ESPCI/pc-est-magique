@@ -137,7 +137,7 @@
     </thead>
     <tbody>
       {% for res in paginator.items %}
-      {% set is_active = not res.cancelled and res.end_date >= today %}
+      {% set is_active = not res.cancelled and res.end_date >= active_cutoff %}
       <tr {% if res.cancelled %}class="table-danger text-decoration-line-through"{% endif %}>
         <th class="ps-3 align-middle">{{ res.id }}</th>
         <td class="align-middle text-nowrap">

@@ -56,9 +56,9 @@ class JeuItem(db.Model):
     @property
     def active_reservation(self) -> JeuReservation | None:
         """Return the currently active reservation for this game, if any."""
-        today = datetime.date.today()
+        cutoff = JeuReservation.active_cutoff()
         for res in self.reservations:
-            if not res.cancelled and res.end_date >= today:
+            if not res.cancelled and res.end_date >= cutoff:
                 return res
         return None
 
@@ -91,6 +91,14 @@ class JeuReservation(db.Model):
         default=_utcnow,
     )
     cancelled: Column[bool] = column(sa.Boolean(), nullable=False, default=False)
+
+    @staticmethod
+    def active_cutoff(now: datetime.datetime | None = None) -> datetime.date:
+        """Minimum end_date for a reservation to still be active (ends at 08:30 on day J)."""
+        now = now or datetime.datetime.now()
+        if now.time() >= datetime.time(8, 30):
+            return now.date() + datetime.timedelta(days=1)
+        return now.date()
 
     def __repr__(self) -> str:
         """Returns repr(self)."""

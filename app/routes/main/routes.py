@@ -89,7 +89,7 @@ def index() -> typing.RouteReturn:
     # Get user's active Jeux reservations for the Club Jeux card
     jeu_reservations = []
     if pceen.has_role("Élève") or context.has_permission(PermissionType.read, PermissionScope.jeux):
-        today = datetime.date.today()
+        cutoff = JeuReservation.active_cutoff()
         jeu_reservations = [
             res
             for res in db.session.scalars(
@@ -98,7 +98,7 @@ def index() -> typing.RouteReturn:
                 .where(
                     JeuReservation._pceen_id == pceen.id,
                     JeuReservation.cancelled.is_(False),
-                    JeuReservation.end_date >= today,
+                    JeuReservation.end_date >= cutoff,
                 )
                 .order_by(JeuReservation.end_date.asc(), JeuReservation.id.asc())
             ).all()

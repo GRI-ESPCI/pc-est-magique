@@ -408,6 +408,7 @@ def main() -> typing.RouteReturn:
     selected_cat = flask.request.args.get("cat", "").strip()
 
     today = datetime.date.today()
+    cutoff = JeuReservation.active_cutoff()
     # Order by category, then by name inside a given category (case-insensitive)
     query = (
         sa.select(JeuItem)
@@ -415,7 +416,7 @@ def main() -> typing.RouteReturn:
             selectinload(
                 JeuItem.reservations.and_(
                     JeuReservation.cancelled.is_(False),
-                    JeuReservation.end_date >= today,
+                    JeuReservation.end_date >= cutoff,
                 )
             ).selectinload(JeuReservation.pceen)
         )
@@ -482,13 +483,14 @@ def reserve_item(item_id: int) -> typing.RouteReturn:
         return flask.redirect(flask.url_for("jeux.main"))
 
     today = datetime.date.today()
+    cutoff = JeuReservation.active_cutoff()
     already_reserved = (
         db.session.scalar(
             sa.select(JeuReservation.id)
             .where(
                 JeuReservation._jeu_id == item.id,
                 JeuReservation.cancelled.is_(False),
-                JeuReservation.end_date >= today,
+                JeuReservation.end_date >= cutoff,
             )
             .limit(1)
         )
@@ -512,7 +514,7 @@ def reserve_item(item_id: int) -> typing.RouteReturn:
 
     flask.flash(
         _(
-            "Vous avez réservé « %(nom)s » jusqu'au %(date)s.",
+            "Vous avez réservé « %(nom)s » jusqu'au %(date)s à 8h30.",
             nom=item.nom,
             date=end_date.strftime("%d/%m/%Y"),
         ),
@@ -587,7 +589,7 @@ def reservations() -> typing.RouteReturn:
     if status not in ("all", "active", "completed", "cancelled"):
         status = "all"
 
-    today = datetime.date.today()
+    active_cutoff = JeuReservation.active_cutoff()
 
     stmt = (
         sa.select(JeuReservation)
@@ -602,12 +604,12 @@ def reservations() -> typing.RouteReturn:
     if status == "active":
         stmt = stmt.where(
             JeuReservation.cancelled.is_(False),
-            JeuReservation.end_date >= today,
+            JeuReservation.end_date >= active_cutoff,
         )
     elif status == "completed":
         stmt = stmt.where(
             JeuReservation.cancelled.is_(False),
-            JeuReservation.end_date < today,
+            JeuReservation.end_date < active_cutoff,
         )
     elif status == "cancelled":
         stmt = stmt.where(JeuReservation.cancelled.is_(True))
@@ -656,7 +658,7 @@ def reservations() -> typing.RouteReturn:
         way=way,
         q=q,
         status=status,
-        today=today,
+        active_cutoff=active_cutoff,
     )
 
 
@@ -669,7 +671,7 @@ def admin() -> typing.RouteReturn:
 
     categories, total_jeux = _get_categories_with_counts()
 
-    today = datetime.date.today()
+    cutoff = JeuReservation.active_cutoff()
     active_reservations = db.session.scalars(
         sa.select(JeuReservation)
         .options(
@@ -678,7 +680,7 @@ def admin() -> typing.RouteReturn:
         )
         .where(
             JeuReservation.cancelled.is_(False),
-            JeuReservation.end_date >= today,
+            JeuReservation.end_date >= cutoff,
         )
         .order_by(JeuReservation.end_date.asc(), JeuReservation.id.desc())
     ).all()
