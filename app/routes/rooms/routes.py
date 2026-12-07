@@ -44,35 +44,34 @@ def register() -> typing.RouteReturn:
     if form.validate_on_submit():
         room = db.session.get(Room, form.room.data)
         room = typing.cast(Room, room)  # type check only
+        active_room_rentals = room.current_rentals
 
-        def _register_room() -> typing.RouteReturn:
+        if active_room_rentals and form.submit.data:
+            already_rented = room.num
+        else:
+            # Close all active rentals on this room and create the new one
+            today = datetime.date.today()
+            old_pceens = []
+            for old_rental in active_room_rentals:
+                old_rental.end = today  # = not current
+                if old_rental.pceen not in old_pceens:
+                    old_pceens.append(old_rental.pceen)
+
             start = form.start.data
             end = form.end.data
             rental = Rental(pceen=context.g.pceen, room=room, start=start, end=end)
             db.session.add(rental)
             db.session.commit()
+
+            for old_pceen in old_pceens:
+                helpers.log_action(f"Rented {room!r}, formerly occupied by {old_pceen!r}", warning=True)
+                email.send_room_transferred_email(old_pceen)
+
             helpers.log_action(f"Added {rental!r} for period {start} – {end}")
             helpers.run_script("gen_dhcp.py")  # Update DHCP rules
             flask.flash(_("Chambre enregistrée avec succès !"), "success")
             # OK
             return helpers.redirect_to_next()
-
-        if not room.current_rental:
-            # No problem: register room
-            return _register_room()
-
-        if not form.submit.data:
-            # The submit button used was not the form one (so it was the
-            # warning one): already warned and chose to process, transfer room
-            old_pceen = room.current_rental.pceen
-            room.current_rental.end = datetime.date.today()  # = not current
-            db.session.commit()
-            helpers.log_action(f"Rented {room!r}, formerly occupied by {old_pceen!r}", warning=True)
-            email.send_room_transferred_email(old_pceen)
-            return _register_room()
-
-        # Else: Do not validate form, but put a warning message
-        already_rented = room.num
 
     else:
         flask.flash(form.errors, "warning")
@@ -122,10 +121,14 @@ def terminate() -> typing.RouteReturn:
 
     form = forms.RentalTransferForm()
     if form.validate_on_submit():
-        rental = context.g.pceen.current_rental
-        rental.end = form.end.data
+        active_rentals = context.g.pceen.current_rentals
+        for rental in active_rentals:
+            rental.end = form.end.data
         db.session.commit()
-        helpers.log_action(f"Terminated {rental!r} (end date {form.end.data})")
+        for rental in active_rentals:
+            helpers.log_action(f"Terminated {rental!r} (end date {form.end.data})")
+        if active_rentals:
+            helpers.run_script("gen_dhcp.py")  # Update DHCP rules
         return helpers.redirect_to_next()
 
     return flask.render_template(

@@ -57,12 +57,17 @@ class Room(Model):
         return f"<Room {self.num}>"
 
     @property
+    def current_rentals(self) -> list[Rental]:
+        """All current rentals of this room."""
+        return [rent for rent in self.rentals if rent.is_current]
+
+    @property
     def current_rental(self) -> Rental | None:
         """The room current rental, or ``None``."""
-        try:
-            return next(rent for rent in self.rentals if rent.is_current)
-        except StopIteration:
+        rentals = self.current_rentals
+        if not rentals:
             return None
+        return max(rentals, key=lambda rent: (rent.start, rent.id or 0))
 
     @classmethod
     def create_rez_rooms(cls):

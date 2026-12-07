@@ -356,10 +356,17 @@ class PCeen(flask_login.UserMixin, Model):
             return all_devices
 
     @property
+    def current_rentals(self) -> list[models.Rental]:
+        """All current rentals of this PCeen."""
+        return [rent for rent in self.rentals if rent.is_current]
+
+    @property
     def current_rental(self) -> models.Rental | None:
         """The PCeen's current rental, or ``None``."""
-        rentals = self.rentals
-        return next((rent for rent in rentals if rent.is_current), None)
+        rentals = self.current_rentals
+        if not rentals:
+            return None
+        return max(rentals, key=lambda rent: (rent.start, rent.id or 0))
 
     @property
     def old_rentals(self) -> list[models.Rental]:
